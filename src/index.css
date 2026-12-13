@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sensory-friendly light sage / calm green surface palette */
+  --color-sage-canvas: #F4F7F4;
+  --color-sage-surface: #FBFDFB;
+  --color-sage-tint: #E8EFE9;
+  --color-sage-border: #D1DDD3;
+  --color-sage-ink: #16241B;
+  --color-sage-secondary: #3C5243;
+  --color-sage-muted: #516658;
+  --color-sage-accent: #21573D;
+  --color-sage-accent-hover: #18422E;
+  --color-sage-soft: #DCE9DF;
+
+  /* Calm pine-charcoal dark surface palette (low glare, high contrast) */
+  --color-pine-canvas: #111915;
+  --color-pine-surface: #18231D;
+  --color-pine-tint: #1F2D26;
+  --color-pine-border: #2C3F34;
+  --color-pine-ink: #E6EFE9;
+  --color-pine-secondary: #B7C9BC;
+  --color-pine-muted: #93AA9B;
+  --color-pine-accent: #7CC098;
+  --color-pine-accent-hover: #94CFAF;
+  --color-pine-soft: #1F3428;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-sage-canvas);
+    color: var(--color-sage-ink);
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: var(--color-pine-canvas);
+    color: var(--color-pine-ink);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-sage-canvas);
+    color: var(--color-sage-ink);
+    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: clip;
+  }
+
+  html.dark body {
+    background-color: var(--color-pine-canvas);
+    color: var(--color-pine-ink);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-accent);
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-pine-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+}
